@@ -55,7 +55,7 @@ export default function Booking() {
 
   useEffect(() => {
     if (!vehicleId) return
-    fetch('/api/vehicles')
+    fetch(`${import.meta.env.VITE_API_URL}/api/vehicles`)
       .then(r => r.json())
       .then(list => setVehicle(list.find(v => v._id === vehicleId) || null))
       .catch(() => {})
@@ -74,7 +74,7 @@ export default function Booking() {
     if (!vehicleId || !startTime || !endTime || new Date(endTime) <= new Date(startTime)) { setAvailability(null); return }
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/bookings/availability?vehicleId=${vehicleId}&startTime=${startTime}&endTime=${endTime}`)
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/bookings/availability?vehicleId=${vehicleId}&startTime=${startTime}&endTime=${endTime}`)
         const data = await res.json()
         setAvailability(data.available)
       } catch { setAvailability(null) }

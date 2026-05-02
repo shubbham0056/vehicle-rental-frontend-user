@@ -16,7 +16,7 @@ export default function Signup() {
     if (!form.firstName || !form.lastName || !form.email || !form.password) { setError('Please fill in all fields.'); return }
     setLoading(true)
     try {
-      const res = await fetch('/api/auth/register', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: `${form.firstName} ${form.lastName}`, email: form.email, password: form.password, role: 'user' }),

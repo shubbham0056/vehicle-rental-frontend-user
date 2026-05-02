@@ -32,7 +32,7 @@ export default function Vehicles() {
   const [statusFilter, setStatusFilter] = useState('all')
 
   useEffect(() => {
-    fetch('/api/vehicles')
+    fetch(`${import.meta.env.VITE_API_URL}/api/vehicles`)
       .then(r => r.json())
       .then(data => {
         setAllVehicles(Array.isArray(data) ? data : [])

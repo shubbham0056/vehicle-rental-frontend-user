@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
   function logout() {
     const rt = getRefreshToken()
     if (rt) {
-      fetch('/api/auth/logout', {
+      fetch(`${import.meta.env.VITE_API_URL}/api/auth/logout`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken: rt }),
@@ -37,7 +37,8 @@ export function AuthProvider({ children }) {
 
   async function apiFetch(url, options = {}) {
     const token = getToken()
-    const makeReq = (t) => fetch(url, {
+    const fullUrl = `${import.meta.env.VITE_API_URL}${url}`
+    const makeReq = (t) => fetch(fullUrl, {
       ...options,
       headers: { 'Content-Type': 'application/json', ...options.headers, Authorization: `Bearer ${t}` },
     })
@@ -45,7 +46,7 @@ export function AuthProvider({ children }) {
     if (res.status !== 401) return res
     const rt = getRefreshToken()
     if (!rt) { logout(); return res }
-    const refreshRes = await fetch('/api/auth/refresh', {
+    const refreshRes = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken: rt }),

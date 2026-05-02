@@ -20,7 +20,7 @@ export default function Home() {
   const [featured, setFeatured] = useState([])
 
   useEffect(() => {
-    fetch('/api/vehicles')
+    fetch(`${import.meta.env.VITE_API_URL}/api/vehicles`)
       .then(r => r.json())
       .then(data => setFeatured(Array.isArray(data) && data.length ? data.slice(0, 4) : FALLBACK_VEHICLES))
       .catch(() => setFeatured(FALLBACK_VEHICLES))
